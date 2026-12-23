@@ -2,9 +2,8 @@ name: Generate profile graphics
 
 on:
   schedule:
-    # Every 15 minutes. The minutes are offset from :00/:15/:30/:45 on purpose: GitHub's
-    # scheduler is most congested on round times (the old "0 0 * * *" really started ~3h late).
-    - cron: "7,22,37,52 * * * *"
+    # Four times a day, away from round hours, when GitHub's scheduler is busiest.
+    - cron: "17 1,7,13,19 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -12,74 +11,43 @@ on:
 permissions:
   contents: write
 
-# One run at a time so two runs never race to force-push the output branch.
-# A queued run is not cancelled by a newer one starting, only replaced by a newer queued one.
+# One run at a time, so two runs never race to push the output branch.
 concurrency:
   group: profile-graphics
   cancel-in-progress: false
 
 jobs:
   generate:
-    # Pinned: "ubuntu-latest" moves to Ubuntu 26 on 2026-10-19, which could silently break the job.
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      # Reports only yes/no facts (never the token, repo names or counts) as run annotations
-      - name: Check token access
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        run: python3 -m unittest tests.test_skyline
+
+      # The built-in token is enough: the calendar already includes private
+      # contributions as plain counts. If this step fails, the last published
+      # pictures stay online.
+      - name: Draw the skyline
         env:
-          TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -m skyline "$GITHUB_REPOSITORY_OWNER" out
+
+      # The output branch holds a single commit with the latest pictures.
+      - name: Publish if changed
+        env:
+          GIT_AUTHOR_NAME: MinhTrietNg
+          GIT_AUTHOR_EMAIL: mintrikfcode@gmail.com
+          GIT_COMMITTER_NAME: MinhTrietNg
+          GIT_COMMITTER_EMAIL: mintrikfcode@gmail.com
         run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::warning::PROFILE_STATS_TOKEN not found - only public activity is counted"
+          git add --force out
+          tree=$(git write-tree --prefix=out/)
+          if git fetch --quiet --depth 1 origin output \
+            && [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$tree" ]; then
+            echo "Pictures are unchanged"
             exit 0
           fi
-          q='{"query":"{ viewer { owned: repositories(privacy: PRIVATE, ownerAffiliations: OWNER) { totalCount } shared: repositories(privacy: PRIVATE, ownerAffiliations: [COLLABORATOR, ORGANIZATION_MEMBER]) { totalCount } contributionsCollection { hasAnyRestrictedContributions } } }"}'
-          r=$(curl -s -H "Authorization: bearer $TOKEN" -d "$q" https://api.github.com/graphql)
-          if echo "$r" | jq -e '.data.viewer' > /dev/null; then
-            owned=$(echo "$r" | jq '.data.viewer.owned.totalCount > 0')
-            shared=$(echo "$r" | jq '.data.viewer.shared.totalCount > 0')
-            hidden=$(echo "$r" | jq '.data.viewer.contributionsCollection.hasAnyRestrictedContributions')
-            echo "::notice::Token loaded. Sees own private repos: $owned. Sees org/collaborator private repos: $shared. Has private activity the token cannot read: $hidden"
-          else
-            echo "::warning::Token rejected: $(echo "$r" | jq -r '.message // .errors[0].message // "unknown error"')"
-          fi
-
-      # 3D contribution calendar, languages and totals.
-      # Only aggregated counts are queried — repository names and contents are never read or rendered.
-      # Uses the PROFILE_STATS_TOKEN secret (read-only PAT) to include private activity,
-      # falling back to the default token (public activity only) when it is not set.
-      - name: Generate 3D contribution calendar
-        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
-        env:
-          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-
-      - name: Collect outputs
-        run: |
-          mkdir -p out
-          cp -r profile-3d-contrib out/
-          ls -R out
-
-      # The SVGs only depend on the contribution data, so most 15-minute runs produce
-      # byte-identical files. Skip the force-push then. Any doubt (no output branch yet,
-      # clone failure) falls through to "changed" so the graphics are never left stale.
-      - name: Detect changes
-        id: changes
-        run: |
-          if git clone --quiet --depth 1 --branch output "https://github.com/${GITHUB_REPOSITORY}.git" published \
-            && diff -r published/profile-3d-contrib out/profile-3d-contrib > /dev/null; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Graphics are identical to the published ones - skipping deploy"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "Graphics changed - deploying"
-          fi
-
-      - name: Push SVGs to the output branch
-        if: steps.changes.outputs.changed == 'true'
-        uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
-        with:
-          target_branch: output
-          build_dir: out
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          commit=$(git commit-tree "$tree" -m "Update profile skyline")
+          git push --force origin "$commit:refs/heads/output"
