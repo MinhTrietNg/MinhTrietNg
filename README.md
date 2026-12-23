@@ -1,84 +1,29 @@
-<!-- ============================== HEADER ============================== -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=200&section=header&text=Triet%20Nguyen&fontSize=52&fontColor=ffffff&fontAlignY=36&desc=AI%20%26amp%3B%20Software%20Engineer%20%E2%80%A2%20Vietnam&descSize=17&descAlignY=58&animation=fadeIn" alt="Triet Nguyen — AI & Software Engineer" />
-</p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MinhTrietNg/MinhTrietNg/output/skyline-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/MinhTrietNg/MinhTrietNg/output/skyline-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MinhTrietNg/MinhTrietNg/output/skyline-wide-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/MinhTrietNg/MinhTrietNg/output/skyline-wide-light.svg" alt="Nguyễn Minh Triết, AI and software engineer in Vietnam. A city skyline drawn from recent GitHub activity: each building is a week, each lit window is one contribution.">
+</picture>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=38BDF8&center=true&vCenter=true&width=620&lines=Building+intelligent+systems+with+AI+%26+ML;Computer+Vision+%E2%80%A2+Deep+Learning;Full-stack+Web+%26+Mobile+Development;Clean+code.+Solid+algorithms." alt="Typing intro" />
-</p>
+<sub>This skyline redraws itself from my GitHub activity, private repositories included.</sub>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/tri%E1%BA%BFt-nguy%E1%BB%85n-1083b93b6"><img src="https://img.shields.io/badge/LinkedIn-Triet%20Nguyen-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:mintrikfcode@gmail.com"><img src="https://img.shields.io/badge/Email-mintrikfcode%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+I train computer vision models and build the web and mobile apps that put them to use.
 
-<!-- ============================== ABOUT ============================== -->
-## 👨‍💻 About Me
+### Selected work
 
-I build **intelligent software** — from training deep learning models to shipping them inside web and mobile products.
+**[Mắt Phố](https://github.com/MinhTrietNg/HackathonSGU2026-MatPho)** spots fire and smoke in parking areas using existing security cameras, then alerts the person on duty. Built with Python and Flutter by a team of five for Hackathon SGU 2026 at Saigon University.
 
-```python
-class TrietNguyen:
-    location = "Vietnam"
-    role     = "AI & Software Engineer"
-    focus    = ["Machine Learning", "Computer Vision", "Deep Learning"]
-    builds   = ["Web apps", "Mobile apps"]
-    practice = "Data Structures & Algorithms in C++"
+**[Photo Wall](https://github.com/MinhTrietNg/PhotoWall)** is a photobooth that runs in the browser. Guests scan a QR code, take four shots on their own phones and watch the strip appear on the big screen. It ran all day at SGU's Day 2026. Built with React, TypeScript and Firebase by a team of three; I managed the project and built the frontend.
 
-    def say_hi(self) -> str:
-        return "Let's build something intelligent together!"
-```
+**[Quantum Computing with Python](https://github.com/MinhTrietNg/Quantum-Computing-with-Python)** is a beginner's guide to quantum computing in Vietnamese, English and Chinese. It accompanies the Qiskit notebooks of Diego Emilio Serrano's open textbook, [Learn Quantum Computing using Python](https://github.com/learn-quantum/lqc-textbook), and everything runs on an ordinary laptop.
 
-<!-- ============================== TECH STACK ============================== -->
-## 🛠️ Tech Stack
+### Tools I use
 
-<table align="center">
-  <tr>
-    <td align="center" width="220"><b>🤖 AI & Machine Learning</b></td>
-    <td><img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv&theme=dark" alt="PyTorch, TensorFlow, OpenCV" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>🌐 Web Development</b></td>
-    <td><img src="https://skillicons.dev/icons?i=react,django,js&theme=dark" alt="React, Django, JavaScript" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>📱 Mobile</b></td>
-    <td><img src="https://skillicons.dev/icons?i=flutter,dart&theme=dark" alt="Flutter, Dart" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>💻 Languages & Databases</b></td>
-    <td><img src="https://skillicons.dev/icons?i=python,cpp,mysql&theme=dark" alt="Python, C++, SQL" /></td>
-  </tr>
-  <tr>
-    <td align="center"><b>🧰 Tools</b></td>
-    <td><img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark" alt="Git, GitHub, VS Code" /></td>
-  </tr>
-</table>
+- **AI and vision:** Python, PyTorch, TensorFlow, OpenCV
+- **Web:** TypeScript, React, Django, Firebase
+- **Mobile:** Flutter, Dart
+- **Also:** C++, Java, SQL, Git
 
-<!-- ============================== ACTIVITY ============================== -->
-## 📊 GitHub Activity
+### Get in touch
 
-> [!NOTE]
-> This activity includes contributions to private repositories.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MinhTrietNg/MinhTrietNg/output/profile-3d-contrib/profile-night-rainbow.svg" />
-    <img width="100%" alt="3D contribution calendar" src="https://raw.githubusercontent.com/MinhTrietNg/MinhTrietNg/output/profile-3d-contrib/profile-gitblock.svg" />
-  </picture>
-</p>
-
-<!-- ============================== CONTACT ============================== -->
-## 📫 Let's Connect
-
-Want to talk about the future of AI, collaborate on open-source, or just share tech ideas? My inbox is always open.
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/tri%E1%BA%BFt-nguy%E1%BB%85n-1083b93b6"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:mintrikfcode@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-</p>
-
-<!-- ============================== FOOTER ============================== -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=110&section=footer" alt="" />
-</p>
+Write to me at [mintrikfcode@gmail.com](mailto:mintrikfcode@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/tri%E1%BA%BFt-nguy%E1%BB%85n-1083b93b6).
